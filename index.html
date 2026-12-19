@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerPulse — Smart Job Application & Interview Tracker built with HTML, CSS, and Vanilla JavaScript using browser LocalStorage.">
+  <title>CareerPulse — Smart Job Application &amp; Interview Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav-link="dashboard">
+          <img src="assets/logo.svg" alt="CareerPulse Logo" class="brand-logo" width="36" height="36">
+          <div class="brand-text">
+            <span class="brand-name">CareerPulse</span>
+            <span class="brand-tagline">Job Search OS</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-item active" type="button" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="applications">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+          <span>All Applications</span>
+          <span id="nav-count-applications" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="kanban">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="5" height="18" x="3" y="3" rx="1"/><rect width="5" height="12" x="10" y="3" rx="1"/><rect width="5" height="15" x="17" y="3" rx="1"/>
+          </svg>
+          <span>Kanban Board</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="interviews">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
+          </svg>
+          <span>Interview Schedule</span>
+          <span id="nav-count-interviews" class="nav-badge nav-badge-accent">0</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="analytics">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+          </svg>
+          <span>Analytics</span>
+        </button>
+
+        <div class="nav-section-label">Preferences</div>
+        <button class="nav-item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-summary-card">
+          <div class="summary-card-header">
+            <span>Pipeline Snapshot</span>
+            <span id="sidebar-active-rate" class="summary-pill">0% active</span>
+          </div>
+          <p id="sidebar-summary-text" class="summary-card-desc">0 active · 0 offers</p>
+          <div class="mini-progress-track" aria-hidden="true">
+            <div id="sidebar-progress-bar" class="mini-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-user-row">
+          <div class="user-avatar" id="sidebar-user-avatar" aria-hidden="true">JS</div>
+          <div class="user-meta">
+            <span id="sidebar-user-name" class="user-name">Job Seeker</span>
+            <span class="user-storage-badge">LocalStorage Active</span>
+          </div>
+          <button id="sidebar-theme-btn" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-titles">
+            <h1 id="topbar-title" class="page-title">Dashboard</h1>
+            <p id="topbar-subtitle" class="page-subtitle">Overview of your job search momentum</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-search-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="topbar-quick-search" type="search" class="topbar-search-input" placeholder="Quick search company or role..." aria-label="Quick search applications">
+          </div>
+
+          <button id="topbar-theme-btn" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </button>
+
+          <button id="topbar-add-btn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            <span>Add Application</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Views -->
+      <main id="main-content" class="main-content">
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active" data-view="dashboard" aria-labelledby="topbar-title">
+          <div class="welcome-banner card">
+            <div class="welcome-banner-copy">
+              <span class="eyebrow-badge">Job Search Command Center</span>
+              <h2 id="dashboard-greeting" class="welcome-heading">Welcome back!</h2>
+              <p id="dashboard-summary-line" class="welcome-subtext">Track your applications, manage interview schedules, and monitor your offer pipeline.</p>
+            </div>
+            <div class="welcome-banner-actions">
+              <button id="dash-schedule-btn" class="btn btn-secondary" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+                </svg>
+                <span>Schedule Interview</span>
+              </button>
+              <button id="dash-kanban-btn" class="btn btn-ghost" type="button">Open Kanban Board &rarr;</button>
+            </div>
+          </div>
+
+          <!-- 5 KPI Summary Cards -->
+          <div class="kpi-grid" role="region" aria-label="Application Metrics">
+            <button class="kpi-card" type="button" data-kpi-filter="all">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Applications</span>
+                <span class="kpi-icon kpi-icon-total">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-total" class="kpi-value">0</div>
+              <div id="kpi-total-sub" class="kpi-sub">All tracked roles</div>
+            </button>
+
+            <button class="kpi-card" type="button" data-kpi-filter="in-progress">
+              <div class="kpi-top">
+                <span class="kpi-label">In Progress</span>
+                <span class="kpi-icon kpi-icon-progress">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-in-progress" class="kpi-value">0</div>
+              <div id="kpi-in-progress-sub" class="kpi-sub">Applied, Shortlisted &amp; Interview</div>
+            </button>
+
+            <button class="kpi-card" type="button" data-kpi-filter="Interview Scheduled">
+              <div class="kpi-top">
+                <span class="kpi-label">Interviews Scheduled</span>
+                <span class="kpi-icon kpi-icon-interview">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-interviews" class="kpi-value">0</div>
+              <div id="kpi-interviews-sub" class="kpi-sub">Active interview stages</div>
+            </button>
+
+            <button class="kpi-card" type="button" data-kpi-filter="Selected">
+              <div class="kpi-top">
+                <span class="kpi-label">Selected</span>
+                <span class="kpi-icon kpi-icon-selected">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-selected" class="kpi-value">0</div>
+              <div id="kpi-selected-sub" class="kpi-sub">Offers received</div>
+            </button>
+
+            <button class="kpi-card" type="button" data-kpi-filter="Rejected">
+              <div class="kpi-top">
+                <span class="kpi-label">Rejected</span>
+                <span class="kpi-icon kpi-icon-rejected">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-rejected" class="kpi-value">0</div>
+              <div id="kpi-rejected-sub" class="kpi-sub">Closed applications</div>
+            </button>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Recently Added Applications -->
+            <div class="card panel-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recently Added Applications</h3>
+                  <p class="card-subtitle">Your latest tracked job submissions</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button" data-goto-view="applications">View All &rarr;</button>
+              </div>
+              <div id="dashboard-recent-list" class="recent-list"></div>
+            </div>
+
+            <!-- Right Column: Stats & Upcoming Interviews -->
+            <div class="dashboard-side-stack">
+              <div class="card panel-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Application Statistics</h3>
+                    <p class="card-subtitle">Stage breakdown &amp; conversion</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" type="button" data-goto-view="analytics">Details &rarr;</button>
+                </div>
+                <div id="dashboard-stats-panel" class="stats-panel"></div>
+              </div>
+
+              <div class="card panel-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Upcoming Interviews</h3>
+                    <p class="card-subtitle">Next scheduled conversations</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" type="button" data-goto-view="interviews">Schedule &rarr;</button>
+                </div>
+                <div id="dashboard-upcoming-interviews" class="upcoming-preview-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ALL APPLICATIONS VIEW -->
+        <section id="view-applications" class="view-section" data-view="applications" hidden>
+          <div class="card toolbar-card">
+            <div class="filter-controls">
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="app-search-input" type="search" class="form-input" placeholder="Search by company name or job role..." aria-label="Search applications by company or role">
+              </div>
+
+              <div class="filter-select-group">
+                <select id="app-status-filter" class="form-select" aria-label="Filter by application status">
+                  <option value="all">All Statuses</option>
+                  <option value="in-progress">In Progress (Active)</option>
+                  <option value="Applied">Applied</option>
+                  <option value="Shortlisted">Shortlisted</option>
+                  <option value="Interview Scheduled">Interview Scheduled</option>
+                  <option value="Selected">Selected</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+
+                <select id="app-location-filter" class="form-select" aria-label="Filter by job location">
+                  <option value="all">All Locations</option>
+                </select>
+
+                <select id="app-sort-select" class="form-select" aria-label="Sort applications">
+                  <option value="date-desc">Date: Newest First</option>
+                  <option value="date-asc">Date: Oldest First</option>
+                  <option value="company-asc">Company: A to Z</option>
+                  <option value="status-order">Status Stage</option>
+                </select>
+
+                <button id="app-reset-filters-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div class="toolbar-meta-row">
+              <span id="app-results-count" class="results-count">Showing 0 applications</span>
+              <button id="apps-view-add-btn" class="btn btn-primary btn-sm" type="button">+ New Application</button>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div id="applications-table-wrap" class="table-responsive">
+              <table id="applications-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Company &amp; Role</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Applied Date</th>
+                    <th scope="col">Salary</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Interview</th>
+                    <th scope="col" class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applications-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="applications-empty-state" class="empty-state" hidden>
+              <img src="assets/empty-state.svg" alt="" class="empty-state-img" width="160" height="102">
+              <h3 id="applications-empty-title" class="empty-state-title">No job applications yet</h3>
+              <p id="applications-empty-desc" class="empty-state-desc">Start tracking your applications to see statuses, upcoming interviews, and analytics.</p>
+              <div class="empty-state-actions">
+                <button id="empty-add-app-btn" class="btn btn-primary" type="button">+ Add First Application</button>
+                <button id="empty-clear-filters-btn" class="btn btn-secondary" type="button" hidden>Clear Active Filters</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. KANBAN BOARD VIEW -->
+        <section id="view-kanban" class="view-section" data-view="kanban" hidden>
+          <div class="card kanban-toolbar">
+            <div class="kanban-toolbar-left">
+              <div class="search-field kanban-search">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="kanban-search-input" type="search" class="form-input" placeholder="Filter Kanban cards by company, role, or location..." aria-label="Filter Kanban board">
+              </div>
+              <span class="kanban-hint">Drag cards between columns or use the card status selector</span>
+            </div>
+            <button id="kanban-add-btn" class="btn btn-primary btn-sm" type="button">+ Add Application</button>
+          </div>
+
+          <div id="kanban-board" class="kanban-board" aria-label="Job Application Kanban Board"></div>
+        </section>
+
+        <!-- 4. INTERVIEW SCHEDULE VIEW -->
+        <section id="view-interviews" class="view-section" data-view="interviews" hidden>
+          <div class="card interview-toolbar">
+            <div class="interview-tabs" role="tablist" aria-label="Interview filter tabs">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-interview-tab="upcoming">
+                Upcoming <span id="tab-count-upcoming" class="tab-count">0</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-interview-tab="past">
+                Past <span id="tab-count-past" class="tab-count">0</span>
+              </button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-interview-tab="all">
+                All Scheduled <span id="tab-count-all" class="tab-count">0</span>
+              </button>
+            </div>
+            <button id="add-interview-btn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="M12 5v14"/>
+              </svg>
+              <span>Schedule Interview</span>
+            </button>
+          </div>
+
+          <div id="interview-highlight-banner" class="alert-banner" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="interview-highlight-text"></span>
+          </div>
+
+          <div id="interviews-list" class="interviews-grid"></div>
+
+          <div id="interviews-empty-state" class="card empty-state" hidden>
+            <img src="assets/empty-state.svg" alt="" class="empty-state-img" width="160" height="102">
+            <h3 id="interviews-empty-title" class="empty-state-title">No upcoming interviews scheduled</h3>
+            <p id="interviews-empty-desc" class="empty-state-desc">Add an interview date, time, and preparation notes to track your upcoming rounds.</p>
+            <button id="empty-schedule-interview-btn" class="btn btn-primary" type="button">+ Schedule Interview</button>
+          </div>
+        </section>
+
+        <!-- 5. ANALYTICS VIEW -->
+        <section id="view-analytics" class="view-section" data-view="analytics" hidden>
+          <div class="analytics-summary-grid">
+            <div class="card stat-mini-card">
+              <span class="stat-mini-label">Total Submitted</span>
+              <strong id="analytics-total" class="stat-mini-value">0</strong>
+              <span class="stat-mini-note">All-time tracked applications</span>
+            </div>
+            <div class="card stat-mini-card">
+              <span class="stat-mini-label">Advancement Rate</span>
+              <strong id="analytics-advancement-rate" class="stat-mini-value">0%</strong>
+              <span class="stat-mini-note">Shortlisted, Interviewed, or Selected</span>
+            </div>
+            <div class="card stat-mini-card">
+              <span class="stat-mini-label">Interview Conversion</span>
+              <strong id="analytics-interview-rate" class="stat-mini-value">0%</strong>
+              <span class="stat-mini-note">Reached Interview or Offer stage</span>
+            </div>
+            <div class="card stat-mini-card">
+              <span class="stat-mini-label">Offer Success Rate</span>
+              <strong id="analytics-offer-rate" class="stat-mini-value">0%</strong>
+              <span class="stat-mini-note">Applications resulting in Selected</span>
+            </div>
+          </div>
+
+          <div id="analytics-empty-state" class="card empty-state" hidden>
+            <img src="assets/empty-state.svg" alt="" class="empty-state-img" width="160" height="102">
+            <h3 class="empty-state-title">No analytics data available yet</h3>
+            <p class="empty-state-desc">Add job applications or load sample data in Settings to visualize status distributions and monthly trends.</p>
+            <button id="analytics-add-btn" class="btn btn-primary" type="button">+ Add Application</button>
+          </div>
+
+          <div id="analytics-charts-wrapper" class="analytics-grid">
+            <!-- Status Distribution Donut Chart -->
+            <div class="card panel-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Status Distribution</h3>
+                  <p class="card-subtitle">Share of applications by current stage</p>
+                </div>
+              </div>
+              <div id="analytics-donut-container" class="donut-layout"></div>
+            </div>
+
+            <!-- Pipeline Counts & Progress Bars -->
+            <div class="card panel-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Applications by Status</h3>
+                  <p class="card-subtitle">Exact volume and breakdown across all five stages</p>
+                </div>
+              </div>
+              <div id="analytics-status-bars" class="status-bars-list"></div>
+            </div>
+
+            <!-- Monthly Activity Chart -->
+            <div class="card panel-card analytics-wide-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Monthly Application Activity</h3>
+                  <p class="card-subtitle">Submission volume over the last 6 months</p>
+                </div>
+                <span id="analytics-monthly-peak" class="summary-pill">Peak: —</span>
+              </div>
+              <div id="analytics-monthly-chart" class="monthly-chart-wrap"></div>
+            </div>
+
+            <!-- Location & Compensation Insights -->
+            <div class="card panel-card analytics-wide-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Top Locations &amp; Compensation Coverage</h3>
+                  <p class="card-subtitle">Where you apply most frequently</p>
+                </div>
+              </div>
+              <div id="analytics-locations-wrap" class="locations-analytics-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SETTINGS VIEW -->
+        <section id="view-settings" class="view-section" data-view="settings" hidden>
+          <div class="settings-grid">
+            <!-- User Preferences -->
+            <form id="settings-form" class="card panel-card" novalidate>
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Workspace Preferences</h3>
+                  <p class="card-subtitle">Customize appearance and interview reminders (saved locally)</p>
+                </div>
+              </div>
+
+              <div class="form-stack">
+                <div class="form-group">
+                  <label class="form-label" for="settings-user-name">Display Name</label>
+                  <input id="settings-user-name" class="form-input" type="text" maxlength="40" placeholder="e.g., Alex Morgan">
+                  <span class="field-hint">Displayed in your dashboard greeting and sidebar.</span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="settings-theme-select">Color Theme</label>
+                    <select id="settings-theme-select" class="form-select">
+                      <option value="light">Light (SaaS Clean)</option>
+                      <option value="dark">Dark (Midnight Slate)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="settings-reminder-days">Highlight Interviews Within</label>
+                    <select id="settings-reminder-days" class="form-select">
+                      <option value="3">Next 3 days</option>
+                      <option value="7">Next 7 days</option>
+                      <option value="14">Next 14 days</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="settings-default-view">Default Landing View</label>
+                  <select id="settings-default-view" class="form-select">
+                    <option value="dashboard">Dashboard</option>
+                    <option value="applications">All Applications</option>
+                    <option value="kanban">Kanban Board</option>
+                    <option value="interviews">Interview Schedule</option>
+                    <option value="analytics">Analytics</option>
+                  </select>
+                </div>
+
+                <div class="form-actions-right">
+                  <button id="save-settings-btn" class="btn btn-primary" type="submit">Save Preferences</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Data Management -->
+            <div class="card panel-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">LocalStorage Data Management</h3>
+                  <p class="card-subtitle">All records are stored privately in your browser</p>
+                </div>
+              </div>
+
+              <div class="storage-metrics">
+                <div class="storage-metric-item">
+                  <span class="storage-metric-label">Stored Applications</span>
+                  <strong id="settings-record-count">0</strong>
+                </div>
+                <div class="storage-metric-item">
+                  <span class="storage-metric-label">Scheduled Interviews</span>
+                  <strong id="settings-interview-count">0</strong>
+                </div>
+                <div class="storage-metric-item">
+                  <span class="storage-metric-label">Storage Used</span>
+                  <strong id="settings-storage-size">0 KB</strong>
+                </div>
+              </div>
+
+              <div class="settings-action-list">
+                <div class="settings-action-row">
+                  <div>
+                    <h4>Export JSON Backup</h4>
+                    <p>Download all applications, interview schedules, and notes as a portable JSON file.</p>
+                  </div>
+                  <button id="export-data-btn" class="btn btn-secondary" type="button">Export JSON</button>
+                </div>
+
+                <div class="settings-action-row">
+                  <div>
+                    <h4>Import JSON Backup</h4>
+                    <p>Restore applications from a previously exported CareerPulse JSON backup.</p>
+                  </div>
+                  <div class="import-control">
+                    <input id="import-data-input" type="file" accept=".json,application/json" hidden>
+                    <button id="import-data-btn" class="btn btn-secondary" type="button">Import JSON</button>
+                  </div>
+                </div>
+
+                <div class="settings-action-row">
+                  <div>
+                    <h4>Load Sample Demo Data</h4>
+                    <p>Populate realistic applications and upcoming interviews to explore all features.</p>
+                  </div>
+                  <button id="load-demo-btn" class="btn btn-secondary" type="button">Load Demo Data</button>
+                </div>
+
+                <div class="settings-action-row settings-danger-row">
+                  <div>
+                    <h4>Clear All Records</h4>
+                    <p>Permanently remove every job application and interview from LocalStorage.</p>
+                  </div>
+                  <button id="clear-all-btn" class="btn btn-danger" type="button">Clear All Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Add / Edit Job Application -->
+  <div id="application-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="application-modal-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="application-modal-title" class="modal-title">Add Job Application</h2>
+          <p class="modal-subtitle">Fields marked with * are required.</p>
+        </div>
+        <button class="icon-btn modal-close-btn" type="button" data-close-modal="application-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="application-form" class="modal-body" novalidate>
+        <input id="field-app-id" type="hidden">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="field-company">Company Name <span class="required">*</span></label>
+            <input id="field-company" class="form-input" type="text" maxlength="80" placeholder="e.g., Stripe" required>
+            <span id="error-company" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="field-role">Job Role <span class="required">*</span></label>
+            <input id="field-role" class="form-input" type="text" maxlength="100" placeholder="e.g., Senior Frontend Engineer" required>
+            <span id="error-role" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="field-location">Job Location <span class="required">*</span></label>
+            <input id="field-location" class="form-input" type="text" maxlength="80" placeholder="e.g., Remote / San Francisco, CA" required>
+            <span id="error-location" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="field-date">Application Date <span class="required">*</span></label>
+            <input id="field-date" class="form-input" type="date" required>
+            <span id="error-date" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="field-status">Application Status <span class="required">*</span></label>
+            <select id="field-status" class="form-select" required>
+              <option value="Applied">Applied</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview Scheduled">Interview Scheduled</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <span id="error-status" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="field-salary">Salary / Compensation (Optional)</label>
+            <input id="field-salary" class="form-input" type="text" maxlength="60" placeholder="e.g., $145,000 - $170,000">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="field-link">Job Application Link (Optional)</label>
+            <input id="field-link" class="form-input" type="url" maxlength="300" placeholder="https://company.com/careers/role">
+            <span id="error-link" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="field-description">Job Description (Optional)</label>
+          <textarea id="field-description" class="form-textarea" rows="3" maxlength="2000" placeholder="Key responsibilities, tech stack, or requirements..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="field-notes">Application Notes</label>
+          <textarea id="field-notes" class="form-textarea" rows="2" maxlength="1500" placeholder="Referral contact, tailored resume version, follow-up reminders..."></textarea>
+        </div>
+
+        <div class="form-subsection">
+          <div class="form-subsection-header">
+            <h4>Interview Details (Optional)</h4>
+            <span>Displayed on the Interview Schedule page</span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="field-interview-date">Interview Date</label>
+              <input id="field-interview-date" class="form-input" type="date">
+              <span id="error-interview-date" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="field-interview-time">Interview Time</label>
+              <input id="field-interview-time" class="form-input" type="time">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="field-interview-round">Interview Round</label>
+              <input id="field-interview-round" class="form-input" type="text" maxlength="60" placeholder="e.g., Technical Screen">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="field-interview-notes">Interview Notes</label>
+            <textarea id="field-interview-notes" class="form-textarea" rows="2" maxlength="1500" placeholder="Interviewer names, meeting link/format, questions to prepare..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-close-modal="application-modal">Cancel</button>
+          <button id="save-application-btn" class="btn btn-primary" type="submit">Save Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Application Detail Viewer -->
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div class="detail-header-info">
+          <div id="detail-avatar" class="company-avatar lg" aria-hidden="true">CP</div>
+          <div>
+            <h2 id="detail-modal-title" class="modal-title">Company Name</h2>
+            <p id="detail-role-subtitle" class="modal-subtitle">Job Role</p>
+          </div>
+        </div>
+        <button class="icon-btn modal-close-btn" type="button" data-close-modal="detail-modal" aria-label="Close detail modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="modal-body"></div>
+      <div class="modal-footer detail-footer">
+        <button id="detail-delete-btn" class="btn btn-danger-ghost" type="button">Delete</button>
+        <div class="detail-footer-right">
+          <button id="detail-schedule-btn" class="btn btn-secondary" type="button">Manage Interview</button>
+          <button id="detail-edit-btn" class="btn btn-primary" type="button">Edit Application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Schedule / Edit Interview -->
+  <div id="interview-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="interview-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="interview-modal-title" class="modal-title">Schedule Interview</h2>
+          <p class="modal-subtitle">Add or update interview date, time, and preparation notes.</p>
+        </div>
+        <button class="icon-btn modal-close-btn" type="button" data-close-modal="interview-modal" aria-label="Close interview modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="interview-form" class="modal-body" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="interview-app-select">Job Application <span class="required">*</span></label>
+          <select id="interview-app-select" class="form-select" required></select>
+          <span id="error-interview-app" class="field-error" role="alert"></span>
+        </div>
+
+        <div id="interview-new-app-fields" class="form-subsection" hidden>
+          <div class="form-subsection-header">
+            <h4>New Application Details</h4>
+            <span>Creates a linked application record</span>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="interview-new-company">Company Name <span class="required">*</span></label>
+              <input id="interview-new-company" class="form-input" type="text" maxlength="80" placeholder="e.g., Linear">
+              <span id="error-interview-company" class="field-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="interview-new-role">Job Role <span class="required">*</span></label>
+              <input id="interview-new-role" class="form-input" type="text" maxlength="100" placeholder="e.g., Product Engineer">
+              <span id="error-interview-role" class="field-error" role="alert"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="interview-new-location">Job Location <span class="required">*</span></label>
+            <input id="interview-new-location" class="form-input" type="text" maxlength="80" placeholder="e.g., Remote">
+            <span id="error-interview-location" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="interview-date-input">Interview Date <span class="required">*</span></label>
+            <input id="interview-date-input" class="form-input" type="date" required>
+            <span id="error-interview-modal-date" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="interview-time-input">Interview Time <span class="required">*</span></label>
+            <input id="interview-time-input" class="form-input" type="time" required>
+            <span id="error-interview-modal-time" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="interview-round-input">Interview Round / Format</label>
+          <input id="interview-round-input" class="form-input" type="text" maxlength="60" placeholder="e.g., Technical Screen, System Design, Hiring Manager">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="interview-notes-input">Interview Notes</label>
+          <textarea id="interview-notes-input" class="form-textarea" rows="3" maxlength="1500" placeholder="Agenda, interviewer names, Zoom/Meet link, key topics to review..."></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="interview-set-status-checkbox" type="checkbox" checked>
+          <span>Set application status to <strong>Interview Scheduled</strong></span>
+        </label>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-close-modal="interview-modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Interview</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Reusable Confirmation Dialog -->
+  <div id="confirm-modal" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+        <button class="icon-btn modal-close-btn" type="button" data-close-modal="confirm-modal" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirm-cancel-btn" class="btn btn-secondary" type="button" data-close-modal="confirm-modal">Cancel</button>
+        <button id="confirm-proceed-btn" class="btn btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
